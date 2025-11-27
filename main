@@ -1,0 +1,52 @@
+# a calculator built using python functions
+def get_num(): #function 1 assigning numbers
+    try:
+        num1= float(input("Enter the first number: "))
+        num2= float(input("Enter the second number: "))
+        return num1, num2
+    except ValueError:
+        print('Enter two valid numbers.')
+        return None
+def get_sign(): #function 2 assigning sign
+    print('Choose the operation you want to perform: ')
+    c = input('1. Add\n2. Subtract\n3. Multiply\n4. Divide\n')
+    if c == '1':
+        return '+'
+    if c=='2':
+        return '-'
+    if c=='3':
+        return '*'
+    if c=='4':
+        return '/'    
+def num_calc(num1, num2, sign): # function 3 where all the calculations take place
+    if num1 is None and num2 is None:
+        return False
+    if num1 is None or num2 is None:
+        return False
+    if num1 is not None and num2 is not None:
+        if sign == '+':
+            return num1 + num2
+        if sign == '-':
+            return num1-num2
+        if sign == '*':
+            return num1*num2
+        if sign == '/':
+            if num2 == 0:
+                print('Error: cannot divide by 0')
+                return None
+        return num1/num2
+    return None
+
+def main(): # main function where the printing occurs
+    num1, num2= get_num()
+    if num1 is None and num2 is None:
+        return 
+    sign=get_sign()
+    if sign is None:
+        return None
+    result= num_calc(num1, num2, sign)
+    print(f'{result}')
+
+main()
+
+
